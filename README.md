@@ -15,4 +15,9 @@ The game reads the questions aloud using the device's built-in voice, so turn th
 
 ## Sharing
 
-Send the play link above to anyone. It runs in any web browser, with nothing to install and no sign-in. On a tablet or phone, you can use "Add to Home Screen" so it opens like an app.
+Send the play link above to anyone. It runs in any web browser, with nothing to install and no sign-in. On a tablet or phone, add it to your home screen so it opens full screen like an app, with its own icon:
+
+- **iPhone / iPad (Safari):** tap the Share button, then **Add to Home Screen**.
+- **Android (Chrome):** tap the ⋮ menu, then **Add to Home screen** or **Install app**.
+
+After it has been opened once, it also works with no internet. Stars are saved on the device.
