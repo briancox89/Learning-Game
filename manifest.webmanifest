@@ -1,7 +1,7 @@
 {
   "name": "Little Play Lab",
   "short_name": "Play Lab",
-  "description": "Counting, shapes, colors and color mixing for little kids.",
+  "description": "Counting, shapes, colors and color mixing and animal sounds for little kids.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
