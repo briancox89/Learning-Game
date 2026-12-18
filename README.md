@@ -10,6 +10,8 @@ A simple, colorful learning game for kids aged 3 to 5. It works best on a tablet
 - **Shapes:** find the shape that was asked for
 - **Colors:** tap the color that was named
 - **Color mixing:** mix two paints and see what new color you get
+- **Animals:** tap any of 12 animals to hear the sound it makes
+- **Sounds:** listen to an animal sound and tap the animal that made it (starts with cow, duck, cat, lion and monkey, then adds more)
 
 The game reads the questions aloud using the device's built-in voice, so turn the sound on.
 
