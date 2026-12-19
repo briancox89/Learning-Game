@@ -1,6 +1,6 @@
 // Lets the game open with no internet once it has been played once.
 // Always tries the internet first so new versions show up straight away.
-const CACHE = 'playlab-v8';
+const CACHE = 'playlab-v9';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'sounds/cat.m4a', 'sounds/sheep.m4a', 'sounds/horse.m4a', 'sounds/cow.m4a', 'sounds/lion.m4a', 'sounds/monkey.m4a', 'sounds/duck.m4a', 'sounds/dog.m4a', 'sounds/owl.m4a', 'sounds/pig.m4a', 'sounds/frog.m4a'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
