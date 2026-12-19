@@ -23,3 +23,16 @@ Send the play link above to anyone. It runs in any web browser, with nothing to 
 - **Android (Chrome):** tap the ⋮ menu, then **Add to Home screen** or **Install app**.
 
 After it has been opened once, it also works with no internet. Stars are saved on the device.
+
+## Sound credits
+
+Real animal recordings come from Wikimedia Commons. Each is CC0 or public domain, trimmed to one call and converted to .m4a so it plays on iPhones. The author is on each file's page.
+
+| Animal | Commons file | License |
+|---|---|---|
+| Cat | [Maullido de gata hembra joven.ogg](https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg) | CC0 |
+| Sheep | [Sheep bleating.ogg](https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg) | Public domain |
+| Horse | [Wiehern.ogg](https://commons.wikimedia.org/wiki/File:Wiehern.ogg) | Public domain |
+| Elephant | [Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) | CC0 |
+
+The other animals still use a made-up sound created in the app until a free recording is added. To add one, put `sounds/<animal>.m4a` in the repo and add the animal's name to the `REAL` list in `index.html`.

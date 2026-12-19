@@ -274,16 +274,34 @@ const SOUNDS={
 const LOUD={cow:.55,cat:1.3,duck:1.6,lion:.62,monkey:.85,dog:.58,pig:1.7,sheep:.9,horse:1.2,frog:.95,owl:.75,elephant:.85};
 function renderAnimal(a,k,dest,t0){const out=a.createGain();out.gain.value=LOUD[k]||1;out.connect(dest);let end=0;SOUNDS[k].forEach(p=>{voice1(a,p,t0+(p.t||0)).connect(out);end=Math.max(end,(p.t||0)+p.d)});return[out,end]}
 function stopAnimal(){if(curOut&&actx){const g=curOut;try{g.gain.setTargetAtTime(0,actx.currentTime,.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},300)}curOut=null}
-function animalSound(k){const a=ac();if(!a)return 1;stopAnimal();const[out,end]=renderAnimal(a,k,a.destination,a.currentTime+.04);curOut=out;return end}
+// Real recordings live in sounds/<animal>.m4a (listed in REAL). Animals without a file use the made-up sound above.
+const REAL=['cat','sheep','horse','elephant'];
+const bufs={},loading={};
+function loadReal(k){
+  if(bufs[k]||loading[k]||!REAL.includes(k))return loading[k]||Promise.resolve();
+  const a=ac();if(!a)return Promise.resolve();
+  return loading[k]=fetch('sounds/'+k+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>a.decodeAudioData(ab,ok,no))).then(b=>{bufs[k]=b}).catch(()=>{loading[k]=null});
+}
+const preloadAnimals=()=>REAL.forEach(loadReal);
+function animalSound(k,done){
+  const a=ac();if(!a){done&&done(1);return}
+  stopAnimal();
+  const go=()=>{
+    if(bufs[k]){const src=a.createBufferSource(),g=a.createGain();g.gain.value=1;src.buffer=bufs[k];src.connect(g).connect(a.destination);src.start();curOut=g;done&&done(bufs[k].duration);return}
+    const[out,end]=renderAnimal(a,k,a.destination,a.currentTime+.04);curOut=out;done&&done(end);
+  };
+  if(REAL.includes(k)&&!bufs[k])loadReal(k).then(go);else go();
+}
 window.__animalTest={SOUNDS,renderAnimal};
 
 /* animals: tap to hear */
 function zooGame(){
+  preloadAnimals();
   main.innerHTML=`<div class="prompt">Tap an animal!</div><div class="zoo">${ANIMALS.map(x=>`<button class="zc" data-k="${x.k}" aria-label="${x.k}" style="background:${x.bg}">${ANI[x.k]}</button>`).join('')}</div>`;
   tapAll('.zc',b=>{
     const x=ANIMALS.find(y=>y.k===b.dataset.k);timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
     main.querySelectorAll('.zc.talk').forEach(z=>z.classList.remove('talk'));void b.offsetWidth;b.classList.add('talk');
-    const d=animalSound(x.k);after(d*1000+150,()=>say(`The ${x.k} says ${x.says}!`));
+    animalSound(x.k,d=>after(d*1000+150,()=>say(`The ${x.k} says ${x.says}!`)));
   });
 }
 
@@ -291,6 +309,7 @@ function zooGame(){
 let lastAnimal='';
 const speaker=`<svg viewBox="0 0 32 32"><path d="M5 12h6l8-6v20l-8-6H5Z" fill="#1f2433"/><path d="M23 10c3 3 3 9 0 12M26 7c5 5 5 13 0 18" stroke="#1f2433" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
 function soundGame(){
+  preloadAnimals();
   const pool=ANIMALS.filter(x=>x.core||state.animalLvl>=6);
   let t;do t=pick(pool);while(t.k===lastAnimal);lastAnimal=t.k;
   const list=shuffle([t,...shuffle(pool.filter(x=>x!==t)).slice(0,2)]);
