@@ -26,7 +26,7 @@ After it has been opened once, it also works with no internet. Stars are saved o
 
 ## Sound credits
 
-The cow, lion, monkey, sheep and duck are Brian's own voice. The other real animal recordings come from Wikimedia Commons. Each is CC0 or public domain, trimmed to one call and converted to .m4a so it plays on iPhones. The author is on each file's page.
+The cow, lion, monkey, sheep, duck and dog are Brian's own voice. The other real animal recordings come from Wikimedia Commons. Each is CC0 or public domain, trimmed to one call and converted to .m4a so it plays on iPhones. The author is on each file's page.
 
 | Animal | Commons file | License |
 |---|---|---|
@@ -34,4 +34,4 @@ The cow, lion, monkey, sheep and duck are Brian's own voice. The other real anim
 | Horse | [Wiehern.ogg](https://commons.wikimedia.org/wiki/File:Wiehern.ogg) | Public domain |
 | Elephant | [Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) | CC0 |
 
-The remaining animals (dog, pig, frog, owl) still use a made-up sound created in the app until a free recording is added. To add one, put `sounds/<animal>.m4a` in the repo and add the animal's name to the `REAL` list in `index.html`.
+The remaining animals (pig, frog, owl) still use a made-up sound created in the app until a free recording is added. To add one, put `sounds/<animal>.m4a` in the repo and add the animal's name to the `REAL` list in `index.html`.
