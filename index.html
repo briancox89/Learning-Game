@@ -275,7 +275,7 @@ const LOUD={cow:.55,cat:1.3,duck:1.6,lion:.62,monkey:.85,dog:.58,pig:1.7,sheep:.
 function renderAnimal(a,k,dest,t0){const out=a.createGain();out.gain.value=LOUD[k]||1;out.connect(dest);let end=0;SOUNDS[k].forEach(p=>{voice1(a,p,t0+(p.t||0)).connect(out);end=Math.max(end,(p.t||0)+p.d)});return[out,end]}
 function stopAnimal(){if(curOut&&actx){const g=curOut;try{g.gain.setTargetAtTime(0,actx.currentTime,.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},300)}curOut=null}
 // Real recordings live in sounds/<animal>.m4a (listed in REAL). Animals without a file use the made-up sound above.
-const REAL=['cat','sheep','horse','elephant','cow','lion'];
+const REAL=['cat','sheep','horse','elephant','cow','lion','monkey'];
 const bufs={},loading={};
 function loadReal(k){
   if(bufs[k]||loading[k]||!REAL.includes(k))return loading[k]||Promise.resolve();
