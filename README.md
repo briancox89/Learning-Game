@@ -20,6 +20,7 @@ Tap **Little ones** at the top of the home screen. Nothing here can be answered 
 - **Bubbles:** tap to pop a bubble and hear its color
 - **Peekaboo:** tap a bush to see and hear which animal is hiding
 - **1 2 3:** tap one, two or three big pictures and count along
+- **ABC:** tap a letter to hear its name, six letters at a time
 
 The home button goes back to the Little ones screen first, then to the main home screen.
 
@@ -36,6 +37,6 @@ After it has been opened once, it also works with no internet. Stars are saved o
 
 ## Sound credits
 
-Every animal sound is a recording of Brian's own voice, trimmed to one call and saved as a small .m4a file so it plays on iPhones. The numbers one to ten are Brian's voice too (`sounds/n1.m4a` to `sounds/n10.m4a`).
+Every animal sound is a recording of Brian's own voice, trimmed to one call and saved as a small .m4a file so it plays on iPhones. The numbers one to ten are Brian's voice too (`sounds/n1.m4a` to `sounds/n10.m4a`), and so are the letters (`sounds/abc-a.m4a` to `sounds/abc-z.m4a`).
 
 If an animal has no recording, the app makes up a sound for it. To add or replace one, put `sounds/<animal>.m4a` in the repo and add the animal's name to the `REAL` list in `index.html`.

@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Little play lab</title>
-<meta name="claude:search" content="A touch-friendly learning game for preschoolers with six mini-games: counting objects, finding shapes, finding colors, mixing paint colors in a bowl, tapping animals to hear their sounds, and guessing which animal made a sound. Also a gentle Little ones set for age 2: popping bubbles, peekaboo animals and counting to three. Big buttons, spoken prompts, cheerful stars and confetti, no failing. Like an early-learning toddler app.">
+<meta name="claude:search" content="A touch-friendly learning game for preschoolers with six mini-games: counting objects, finding shapes, finding colors, mixing paint colors in a bowl, tapping animals to hear their sounds, and guessing which animal made a sound. Also a gentle Little ones set for age 2: popping bubbles, peekaboo animals counting to three, and tapping letters of the alphabet to hear them. Big buttons, spoken prompts, cheerful stars and confetti, no failing. Like an early-learning toddler app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -109,7 +109,14 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 #little{height:76px;border-radius:38px;background:var(--card);box-shadow:0 5px 0 rgba(0,0,0,.18);display:flex;align-items:center;gap:8px;padding:0 22px 0 12px;font-size:24px;font-weight:800;white-space:nowrap}
 #little svg{width:52px;height:52px;flex:none}
 #little.down,#little:active{transform:translateY(3px) scale(.96);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.menu.three{grid-template-columns:minmax(0,1fr);padding-top:14px}
+.menu.lit{padding-top:14px}
+.letter{border-radius:32px;border:5px solid rgba(255,255,255,.9);box-shadow:0 7px 0 rgba(0,0,0,.18),inset 0 -10px 0 rgba(0,0,0,.1);display:grid;place-items:center;min-height:0;container-type:size;color:#fff;font-weight:800;text-shadow:0 4px 0 rgba(0,0,0,.2)}
+.letter span{font-size:min(80cqw,82cqh);line-height:1}
+.letter.hop span{animation:pop .5s}
+.turns{display:flex;justify-content:space-between;gap:14px;padding:8px 0 6px}
+.turn{flex:1;height:76px;border-radius:38px;background:var(--card);box-shadow:0 5px 0 rgba(0,0,0,.18);display:grid;place-items:center}
+.turn svg{width:44px;height:44px}
+.turn.down,.turn:active{transform:translateY(3px) scale(.97);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .lgrid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;min-height:0;padding:8px 0}
 .bub{display:grid;place-items:center;min-height:0;container-type:size}
 .bub i{display:block;width:min(94cqw,94cqh);aspect-ratio:1;border-radius:50%;border:5px solid rgba(255,255,255,.9);background:radial-gradient(ellipse 17% 12% at 32% 26%,#fff 60%,transparent 100%),var(--c);box-shadow:inset 0 -14px 0 rgba(0,0,0,.12),0 6px 0 rgba(0,0,0,.12);animation:rise .9s ease-out both,drift 4s ease-in-out .9s infinite}
@@ -134,8 +141,8 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 .big3.on span{animation:pop .4s}
 .big3 b{position:absolute;right:0;bottom:4%;width:38%;aspect-ratio:1;border-radius:50%;background:#1f2433;color:#fff;border:5px solid #fff;display:grid;place-items:center;font-size:min(24cqw,24cqh);line-height:1;font-weight:800}
 .trio.done .big3 span{animation:pop .5s 2}
-@media (orientation:landscape){.menu.three{grid-template-columns:repeat(3,minmax(0,1fr))}.lgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{flex-direction:row}}
-@media (orientation:landscape) and (max-height:620px){.menu.three .tile{flex-direction:column}.menu.three .tile svg{flex:1;width:88%}.lgrid:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (orientation:landscape){.lgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{flex-direction:row}}
+@media (orientation:landscape) and (max-height:620px){.menu.lit{grid-template-columns:repeat(4,minmax(0,1fr))}.turns{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));padding:0;width:200px}.menu.lit .tile{flex-direction:column}.menu.lit .tile svg{flex:1;width:88%}.lgrid:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -210,6 +217,7 @@ function say(t,prompt,done){if(prompt)lastPrompt=t;if(!speakOn)return;hush();tal
 const NUM=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
 // Numbers use the recordings in sounds/n1.m4a to n10.m4a, or the device voice until those have loaded.
 const NUMCLIPS=NUM.slice(1).map((_,i)=>'n'+(i+1));
+const ABC=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],letterClip=l=>'abc-'+l.toLowerCase();
 const preloadNums=()=>NUMCLIPS.forEach(loadReal);
 let numEnd=0,numSrc=[];
 function sayNum(n,done){
@@ -341,7 +349,7 @@ function stopAnimal(){if(curOut&&actx){const g=curOut;try{g.gain.setTargetAtTime
 const REAL=['cat','sheep','horse','cow','lion','monkey','duck','dog','owl','pig','frog'];
 const bufs={},loading={};
 function loadReal(k){
-  if(bufs[k]||loading[k]||!REAL.includes(k)&&!NUMCLIPS.includes(k))return loading[k]||Promise.resolve();
+  if(bufs[k]||loading[k]||!REAL.includes(k)&&!NUMCLIPS.includes(k)&&!/^abc-[a-z]$/.test(k))return loading[k]||Promise.resolve();
   const a=ac();if(!a)return Promise.resolve();
   return loading[k]=fetch('sounds/'+k+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>a.decodeAudioData(ab,ok,no))).then(b=>{bufs[k]=b}).catch(()=>{loading[k]=null});
 }
@@ -406,7 +414,8 @@ const BUSH='<path d="M12 97C0 95-1 78 9 73 5 58 20 49 31 54 36 41 62 40 68 53 82
 const LITTLE=[
  {id:'bubbles',label:'Bubbles',bg:'#3a86ff',art:`<svg viewBox="0 0 130 80">${bubbleArt(28,46,22,COLORS.red)}${bubbleArt(68,28,20,COLORS.yellow)}${bubbleArt(102,50,23,COLORS.green)}</svg>`},
  {id:'peek',label:'Peekaboo',bg:'#f4a261',art:`<svg viewBox="0 0 130 80"><g transform="translate(37 0) scale(.55)">${inner(ANI.cat)}</g><g transform="translate(25 0) scale(.8)">${BUSH}</g></svg>`},
- {id:'three',label:'1 2 3',bg:'#9b5de5',art:`<svg viewBox="0 0 140 80">${[0,44,88].map(x=>`<g transform="translate(${x} 14) scale(.52)">${inner(SPR.duck)}</g>`).join('')}</svg>`}
+ {id:'three',label:'1 2 3',bg:'#9b5de5',art:`<svg viewBox="0 0 140 80">${[0,44,88].map(x=>`<g transform="translate(${x} 14) scale(.52)">${inner(SPR.duck)}</g>`).join('')}</svg>`},
+ {id:'abc',label:'ABC',bg:'#06a77d',art:`<svg viewBox="0 0 140 80">${['A','B','C'].map((l,i)=>`<rect x="${4+i*46}" y="18" width="40" height="44" rx="9" fill="${[COLORS.red,COLORS.yellow,COLORS.blue][i]}" stroke="#fff" stroke-width="3"/><text x="${24+i*46}" y="51" text-anchor="middle" font-size="32" font-weight="800" fill="#fff" font-family="Baloo 2,system-ui,sans-serif">${l}</text>`).join('')}</svg>`}
 ];
 let backTo='home';
 function show(id){
@@ -415,7 +424,7 @@ function show(id){
   $('#home').hidden=home;$('#little').hidden=!home;$('#stars').hidden=little;
   $('#say').hidden=home||id==='mix'||id==='zoo'||little&&id!=='three';
   backTo=little&&id!=='little'?'little':'home';
-  ({little:littleScreen,bubbles:bubbleGame,peek:peekGame,three:threeGame,home:homeScreen,count:countGame,shapes:shapeGame,colors:colorGame,mix:mixGame,zoo:zooGame,sounds:soundGame})[id]();
+  ({little:littleScreen,bubbles:bubbleGame,peek:peekGame,three:threeGame,abc:abcGame,home:homeScreen,count:countGame,shapes:shapeGame,colors:colorGame,mix:mixGame,zoo:zooGame,sounds:soundGame})[id]();
 }
 function homeScreen(){
   main.innerHTML=`${mascot}<h1>Let's play!</h1><p class="sub">Tap a game</p><div class="menu">${GAMES.map(g=>`<button class="tile" data-g="${g.id}" style="background:${g.bg}">${g.art}<span>${g.label}</span></button>`).join('')}</div>`;
@@ -425,7 +434,7 @@ function homeScreen(){
 /* little ones: a separate, calmer set for age 2. No questions, no wrong answers, no stars to count. */
 function littleScreen(){
   preloadAnimals();
-  main.innerHTML=`<div class="menu three">${LITTLE.map(g=>`<button class="tile" data-g="${g.id}" style="background:${g.bg}">${g.art}<span>${g.label}</span></button>`).join('')}</div>`;
+  main.innerHTML=`<div class="menu lit">${LITTLE.map(g=>`<button class="tile" data-g="${g.id}" style="background:${g.bg}">${g.art}<span>${g.label}</span></button>`).join('')}</div>`;
   tapAll('.tile',b=>show(b.dataset.g));
 }
 
@@ -473,6 +482,29 @@ function peekGame(){
       after(d*1000+5000,()=>hide(b));
     });
   });
+}
+
+/* little ones: ABC, six letters at a time. Letters use the recordings in sounds/abc-a.m4a to abc-z.m4a. */
+let abcPage=0;
+function abcGame(){
+  ABC.forEach(l=>loadReal(letterClip(l)));
+  const cols=['red','blue','green','orange','purple','pink'].map(k=>COLORS[k]),pages=Math.ceil(ABC.length/6);
+  const arrow=d=>`<button class="turn" data-d="${d}" aria-label="${d<0?'Letters before':'More letters'}"><svg viewBox="0 0 32 32"><path d="${d<0?'M20 6 10 16l10 10':'M12 6l10 10-10 10'}" stroke="#3a86ff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  const draw=()=>{
+    main.innerHTML=`<div class="lgrid six">${ABC.slice(abcPage*6,abcPage*6+6).map((l,i)=>`<button class="letter" data-l="${l}" aria-label="${l}" style="background:${cols[i]}"><span>${l}</span></button>`).join('')}${'<i></i>'.repeat(Math.max(0,(abcPage+1)*6-ABC.length))}</div><div class="turns">${arrow(-1)}${arrow(1)}</div>`;
+    tapAll('.letter',b=>{
+      const l=b.dataset.l,k=letterClip(l);hush();const id=sayId;
+      b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');
+      loadReal(k).then(()=>play(l,k,id));
+    });
+    tapAll('.turn',b=>{hush();abcPage=(abcPage+ +b.dataset.d+pages)%pages;draw()});
+  };
+  const play=(l,k,id)=>{
+    if(id!==sayId)return;const a=ac();
+    if(!a||!bufs[k]){say(l);return}
+    const src=a.createBufferSource();src.buffer=bufs[k];src.connect(a.destination);src.start();numSrc.push(src);
+  };
+  draw();say('Tap a letter!');
 }
 
 /* little ones: count to three */
