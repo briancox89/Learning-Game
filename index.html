@@ -188,13 +188,45 @@ const tick=n=>tone(440+n*60,0,.15,'triangle',.14);
 let voice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(v=>/samantha|karen|female|zira|google us/i.test(v.name))||v[0]||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function say(t,prompt){if(prompt)lastPrompt=t;if(!speakOn)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.rate=.9;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}}
+// Phones can drop words that start right after a cancel, so hush() notes the time and the next words wait a moment.
+let sayId=0,sayT=0,sayQ=[],hushAt=0,talkEnd=0,inCount=false,liveU=[];
+function hush(){
+  sayId++;clearTimeout(sayT);sayT=0;sayQ=[];talkEnd=0;inCount=false;liveU=[];numSrc.forEach(x=>{try{x.stop()}catch(e){}});numSrc=[];numEnd=0;
+  try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();hushAt=Date.now()}}catch(e){}
+}
+// done runs once when the words finish, or after a generous wait if the device never says so. It never runs if the words were hushed.
+function speakNow(t,done){
+  const id=sayId;let fired=false;const fin=()=>{if(fired||id!==sayId)return;fired=true;done&&done()};
+  talkEnd=Math.max(Date.now(),talkEnd)+500+t.length*90;setTimeout(fin,talkEnd-Date.now()+900);
+  try{const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.rate=.9;u.pitch=1.25;u.onend=fin;liveU.push(u);speechSynthesis.speak(u)}catch(e){}
+}
+function talk(t,done){
+  sayQ.push([t,done]);if(sayT)return;
+  const flush=()=>{sayT=0;sayQ.splice(0).forEach(q=>speakNow(...q))},w=100-(Date.now()-hushAt);
+  if(w>0)sayT=setTimeout(flush,w);else flush();
+}
+function say(t,prompt,done){if(prompt)lastPrompt=t;if(!speakOn)return;hush();talk(t,done)}
+// Counting: numbers line up behind each other, so quick taps still say every one.
+const NUM=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+// Numbers use the recordings in sounds/n1.m4a to n10.m4a, or the device voice until those have loaded.
+const NUMCLIPS=NUM.slice(1).map((_,i)=>'n'+(i+1));
+const preloadNums=()=>NUMCLIPS.forEach(loadReal);
+let numEnd=0,numSrc=[];
+function sayNum(n,done){
+  if(!inCount)hush();inCount=true;
+  const a=ac();if(!a||!NUMCLIPS.every(k=>bufs[k])){talk(NUM[n]+'!',done);return}
+  const id=sayId,src=a.createBufferSource(),t=Math.max(a.currentTime+.1,numEnd,a.currentTime+(talkEnd-Date.now())/1000);
+  src.buffer=bufs['n'+n];src.connect(a.destination);src.start(t);numSrc.push(src);numEnd=t+src.buffer.duration;
+  if(done)setTimeout(()=>{if(id===sayId)done()},(numEnd-a.currentTime)*1000);
+}
+// iPhones only allow the voice after a finished tap, and the games act on finger-down, so wake it on the first finger-up.
+document.addEventListener('pointerup',()=>{try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}},{once:true,capture:true});
 
 /* ---------- reward ---------- */
 const praise=['Great job!','Yay!','You did it!','Super!','Wow, well done!','Hooray!'];
-function reward(extra){
+function reward(extra,num){
   state.stars++;save();$('#starN').textContent=state.stars;const s=$('#stars');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');
-  chime();say((extra?extra+' ':'')+praise[Math.floor(Math.random()*praise.length)]);
+  chime();const p=praise[Math.floor(Math.random()*praise.length)];if(num){hush();sayNum(num,()=>say(p))}else say((extra?extra+' ':'')+p);
   const bu=document.createElement('div');bu.id='burst';bu.innerHTML=`<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffcf3f" stroke="#e0a400" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16.5" cy="19" r="1.4" fill="#1f2433"/><circle cx="23.5" cy="19" r="1.4" fill="#1f2433"/><path d="M17 23q3 3 6 0" stroke="#1f2433" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`;document.querySelector('#burst')?.remove();document.body.appendChild(bu);setTimeout(()=>bu.remove(),1400);
   confetti(40);
 }
@@ -309,7 +341,7 @@ function stopAnimal(){if(curOut&&actx){const g=curOut;try{g.gain.setTargetAtTime
 const REAL=['cat','sheep','horse','cow','lion','monkey','duck','dog','owl','pig','frog'];
 const bufs={},loading={};
 function loadReal(k){
-  if(bufs[k]||loading[k]||!REAL.includes(k))return loading[k]||Promise.resolve();
+  if(bufs[k]||loading[k]||!REAL.includes(k)&&!NUMCLIPS.includes(k))return loading[k]||Promise.resolve();
   const a=ac();if(!a)return Promise.resolve();
   return loading[k]=fetch('sounds/'+k+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>a.decodeAudioData(ab,ok,no))).then(b=>{bufs[k]=b}).catch(()=>{loading[k]=null});
 }
@@ -330,7 +362,7 @@ function zooGame(){
   preloadAnimals();
   main.innerHTML=`<div class="prompt">Tap an animal!</div><div class="zoo">${ANIMALS.map(x=>`<button class="zc" data-k="${x.k}" aria-label="${x.k}" style="background:${x.bg}">${ANI[x.k]}</button>`).join('')}</div>`;
   tapAll('.zc',b=>{
-    const x=ANIMALS.find(y=>y.k===b.dataset.k);timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
+    const x=ANIMALS.find(y=>y.k===b.dataset.k);timers.forEach(clearTimeout);timers=[];hush()
     main.querySelectorAll('.zc.talk').forEach(z=>z.classList.remove('talk'));void b.offsetWidth;b.classList.add('talk');
     animalSound(x.k,d=>after(d*1000+150,()=>say(`The ${x.k} says ${x.says}!`)));
   });
@@ -346,7 +378,7 @@ function soundGame(){
   const list=shuffle([t,...shuffle(pool.filter(x=>x!==t)).slice(0,2)]);
   main.innerHTML=`<div class="prompt">Who says this?</div><button class="hear" id="hear" aria-label="Hear it again">${speaker}</button><div class="acards">${list.map(x=>`<button class="acard" data-k="${x.k}" aria-label="${x.k}">${ANI[x.k]}<span>${x.k}</span></button>`).join('')}</div>`;
   const hear=$('#hear');
-  const play=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}hear.classList.remove('ring');void hear.offsetWidth;hear.classList.add('ring');animalSound(t.k)};
+  const play=()=>{timers.forEach(clearTimeout);timers=[];hush();hear.classList.remove('ring');void hear.offsetWidth;hear.classList.add('ring');animalSound(t.k)};
   replay=play;main.dataset.miss=0;
   say('Who says this?');after(1300,play);
   tap(hear,play);
@@ -378,7 +410,7 @@ const LITTLE=[
 ];
 let backTo='home';
 function show(id){
-  busy=false;clearTimeout(nextT);timers.forEach(clearTimeout);timers=[];replay=null;stopAnimal();try{speechSynthesis.cancel()}catch(e){}
+  busy=false;clearTimeout(nextT);timers.forEach(clearTimeout);timers=[];replay=null;stopAnimal();hush()
   const home=id==='home',little=id==='little'||LITTLE.some(g=>g.id===id);
   $('#home').hidden=home;$('#little').hidden=!home;$('#stars').hidden=little;
   $('#say').hidden=home||id==='mix'||id==='zoo'||little&&id!=='three';
@@ -426,7 +458,7 @@ function peekGame(){
   tapAll('.bush',b=>{
     if(open===b&&talking)return;
     const mine=++turn;
-    timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
+    timers.forEach(clearTimeout);timers=[];hush()
     if(open!==b){
       const last=open&&open.dataset.k||main.dataset.last;
       if(open)hide(open);
@@ -446,23 +478,24 @@ function peekGame(){
 /* little ones: count to three */
 let lastThree='',lastThing='';
 function threeGame(){
+  preloadNums();
   let n,kind;do n=1+Math.floor(Math.random()*3);while(n===lastThree);do kind=pick(Object.keys(SPR));while(kind===lastThing);
   lastThree=n;lastThing=kind;
-  const words=['One','Two','Three'],name=n===1?kind:NAMES[kind];
+  const words=NUM.slice(1),name=n===1?kind:NAMES[kind];
   main.innerHTML=`<div class="trio">${`<button class="big3" aria-label="${kind}"><span>${SPR[kind]}</span></button>`.repeat(n)}</div>`;
   say(`Tap the ${name}!`,true);
   let c=0;
   tapAll('.big3',b=>{
-    if(b.classList.contains('on'))return;
-    b.classList.add('on');c++;b.firstElementChild.insertAdjacentHTML('beforeend',`<b>${c}</b>`);tick(c*2);say(words[c-1]+'!');
-    if(c<n)return;
-    after(1000,()=>{main.querySelector('.trio').classList.add('done');chime();confetti(16);say(`${words[n-1]} ${name}! Yay!`)});
-    later('three',4200);
+    if(b.classList.contains('on')){if(c<n){hush();sayNum(+b.querySelector('b').textContent)}return}
+    b.classList.add('on');c++;b.firstElementChild.insertAdjacentHTML('beforeend',`<b>${c}</b>`);tick(c*2);
+    if(c<n){sayNum(c);return}
+    sayNum(c,()=>{main.querySelector('.trio').classList.add('done');chime();confetti(16);say(`${words[n-1]} ${name}! Yay!`);later('three',3200)});
   });
 }
 
 /* counting */
 function countGame(){
+  preloadNums();
   const max=Math.min(10,5+Math.floor(state.countLvl/5));
   const n=1+Math.floor(Math.random()*max),kind=pick(Object.keys(SPR));
   const opts=new Set([n]);while(opts.size<3){const o=Math.max(1,Math.min(max,n+pick([-2,-1,1,2])));opts.add(o);if(opts.size<3&&Math.random()<.3)opts.add(1+Math.floor(Math.random()*max))}
@@ -470,13 +503,32 @@ function countGame(){
   const q=`How many ${NAMES[kind]}?`;
   main.innerHTML=`<div class="prompt">${q}</div><div class="stage">${Array.from({length:n},(_,i)=>`<button class="item" data-i="${i}" aria-label="${kind}">${SPR[kind]}</button>`).join('')}</div><div class="answers">${list.map(v=>`<button class="ans" data-v="${v}"><span class="num">${v}</span></button>`).join('')}</div>`;
   say(q+' Tap to count.',true);lastPrompt=q;
-  let counted=0;
+  let counted=0,run=0,helping=false;
   main.dataset.miss=0;
-  tapAll('.item',b=>{if(b.classList.contains('on'))return;counted++;b.classList.add('on');b.insertAdjacentHTML('beforeend',`<span class="n">${counted}</span>`);tick(counted);say(String(counted))});
+  const items=[...main.querySelectorAll('.item')];
+  const mark=b=>{counted++;b.classList.add('on');b.insertAdjacentHTML('beforeend',`<span class="n">${counted}</span>`);tick(counted)};
+  const stopHelp=()=>{run++;helping=false};
+  // count together: light up each picture in turn, say its number, then point at the right button
+  const countAll=()=>{
+    const mine=++run;helping=true;counted=0;
+    items.forEach(b=>{b.classList.remove('on');b.querySelector('.n')?.remove()});
+    const step=()=>{
+      if(mine!==run)return;
+      if(counted===n){helping=false;main.querySelector(`.ans[data-v="${n}"]`).classList.add('hint');say(`${NUM[n]} ${n===1?kind:NAMES[kind]}! Tap the ${NUM[n].toLowerCase()}!`);return}
+      mark(items[counted]);sayNum(counted,()=>after(250,step));
+    };
+    after(300,step);
+  };
+  replay=()=>{stopHelp();say(q)};
+  tapAll('.item',b=>{
+    if(busy||helping)return;
+    if(b.classList.contains('on')){hush();sayNum(+b.querySelector('.n').textContent);return}
+    mark(b);sayNum(counted);
+  });
   tapAll('.ans',b=>{
-    if(busy)return;const v=+b.dataset.v;
-    if(v===n){busy=true;b.classList.add('yes');state.countLvl++;save();reward(`${n}!`);later('count',2000)}
-    else{miss(b,`.ans[data-v="${n}"]`);say(`That's ${v}. Let's count them together!`)}
+    if(busy)return;const v=+b.dataset.v;stopHelp();
+    if(v===n){busy=true;b.classList.add('yes');state.countLvl++;save();reward('',n);later('count',2600)}
+    else{miss(b,`.ans[data-v="${n}"]`);say(`That's ${v}. Let's count them together!`,false,countAll)}
   });
 }
 
