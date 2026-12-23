@@ -48,10 +48,10 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 @keyframes in{from{transform:scale(.6);opacity:0}}
 .prompt{text-align:center;color:#fff;font-size:clamp(28px,7vw,40px);font-weight:800;margin:6px 0;text-shadow:0 3px 0 rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .chip{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;border:4px solid #fff;vertical-align:middle;box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.stage{flex:1;background:var(--card);border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.15);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:4px;padding:14px;min-height:0;position:relative}
-.item{width:clamp(72px,22vw,120px);aspect-ratio:1;position:relative;transition:transform .2s;padding:4px}
+.stage{flex:1;background:var(--card);border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.15);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:10px;padding:14px;min-height:0;position:relative}
+.item{width:var(--it,clamp(72px,22vw,120px));aspect-ratio:1;position:relative;transition:transform .2s;padding:4px}
 .item svg{width:100%;height:100%}
-.item.on{transform:scale(1.12)}
+.item.on{transform:scale(1.04)}
 .item .n{position:absolute;inset:auto 0 -4px;margin:auto;width:42px;height:42px;border-radius:50%;background:#1f2433;color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800;animation:pop .4s}
 .answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;padding-bottom:4px}
 .ans{background:var(--card);border-radius:28px;box-shadow:0 7px 0 rgba(0,0,0,.2);aspect-ratio:1;display:grid;place-items:center;padding:10px}
@@ -65,13 +65,13 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 .big .ans{aspect-ratio:auto;min-height:clamp(110px,28vw,170px)}
 /* mixing */
 .mix{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
-#bowl{width:min(78vw,340px);height:auto}
+#bowl{flex:1;min-height:0;width:min(78vw,340px)}
 #mixLabel{min-height:1.3em;color:#fff;font-size:clamp(26px,7vw,38px);font-weight:800;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.22)}
-.pots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}
-.pot{aspect-ratio:.85;border-radius:22px 22px 30px 30px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.15),0 7px 0 rgba(0,0,0,.2);border:5px solid #fff;position:relative}
+.pots{flex:1.3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px;width:100%;min-height:0;padding:10px 0 6px}
+.pot{border-radius:22px 22px 30px 30px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.15),0 7px 0 rgba(0,0,0,.2);border:5px solid #fff;position:relative}
 .pot.down,.pot:active{transform:translateY(4px) scale(.95)}
 .pot.used{transform:translateY(-10px) rotate(-8deg)}
-#fill,#drop1,#drop2{transition:fill .9s}
+#fill.blend{transition:fill .5s}
 #burst{position:fixed;inset:0;display:grid;place-items:center;z-index:8;pointer-events:none}
 #burst svg{width:min(60vw,300px);animation:burst 1.3s ease-out forwards}
 @keyframes burst{0%{transform:scale(.2) rotate(-30deg);opacity:0}25%{transform:scale(1.15) rotate(8deg);opacity:1}45%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:scale(1.4);opacity:0}}
@@ -80,11 +80,18 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes wig{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 @keyframes swirl{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-.spin{animation:swirl 1s ease-in-out;transform-origin:50% 60%}
+.spin{animation:swirl 1s ease-in-out;transform-origin:0 0}
 .float{animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media (orientation:landscape) and (max-height:620px){#mascot,.sub{display:none}.menu{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{font-size:28px;flex-direction:row;gap:10px}.tile svg{flex:0 1 45%;height:80%;max-height:none}h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.touch{position:fixed;width:84px;height:84px;margin:-42px;border-radius:50%;border:7px solid #fff;pointer-events:none;z-index:9;animation:touch .45s ease-out forwards}
+@keyframes touch{from{transform:scale(.3);opacity:.9}to{transform:scale(1.2);opacity:0}}
+.nudge{animation:nudge .35s!important}
+@keyframes nudge{30%{transform:scale(1.06) rotate(-2deg)}65%{transform:scale(1.03) rotate(2deg)}}
+.answers.fill{width:100%;height:100%;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);margin:0;padding:4px 0 8px}
+.fill .ans{min-height:0}.fill .ans svg{max-height:100%;min-height:0}
+@media (orientation:landscape){.answers:not(.fill) .ans{aspect-ratio:auto;height:24vh;padding:0}.answers:not(.fill) .num{font-size:min(15vw,18vh)}.answers.fill{grid-template-columns:repeat(3,minmax(0,1fr))}.pots{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* animals */
 .hear{width:clamp(96px,26vw,130px);height:clamp(96px,26vw,130px);border-radius:50%;background:#ffcf3f;box-shadow:0 7px 0 rgba(0,0,0,.2);display:grid;place-items:center;margin:4px auto 12px;flex:none;position:relative}
 .hear svg{width:58%;height:58%}
@@ -142,7 +149,7 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 .big3 b{position:absolute;right:0;bottom:4%;width:38%;aspect-ratio:1;border-radius:50%;background:#1f2433;color:#fff;border:5px solid #fff;display:grid;place-items:center;font-size:min(24cqw,24cqh);line-height:1;font-weight:800}
 .trio.done .big3 span{animation:pop .5s 2}
 @media (orientation:landscape){.lgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{flex-direction:row}}
-@media (orientation:landscape) and (max-height:620px){.menu.lit{grid-template-columns:repeat(4,minmax(0,1fr))}.turns{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));padding:0;width:200px}.menu.lit .tile{flex-direction:column}.menu.lit .tile svg{flex:1;width:88%}.lgrid:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (orientation:landscape) and (max-height:620px){.menu.lit{grid-template-columns:repeat(4,minmax(0,1fr))}.prompt{margin:-68px 170px 12px;min-height:56px;font-size:28px;pointer-events:none}.turns{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));padding:0;width:200px}.menu.lit .tile{flex-direction:column}.menu.lit .tile svg{flex:1;width:88%}.lgrid:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -164,12 +171,36 @@ const main=$('#main');
 let state={stars:0,countLvl:0,animalLvl:0};
 /* ---------- touch: act on finger-down, so little fingers that slide still count ---------- */
 let lastDown=0;document.addEventListener('pointerdown',()=>{lastDown=Date.now()},true);
+// A handler returns false when it has nothing to do for this touch; the picture still wiggles, so a touch never seems lost.
+const handlers=new WeakMap();
+function press(el,e){el.classList.add('down');if(handlers.get(el)(e)===false)nudge(el)}
+function nudge(el){el.classList.remove('nudge');void el.offsetWidth;el.classList.add('nudge');setTimeout(()=>el.classList.remove('nudge'),350);tone(520,0,.1,'sine',.08)}
 function tap(el,fn){
-  el.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary&&busy)return;e.preventDefault();ac();el.classList.add('down');fn(e)});
-  const up=()=>el.classList.remove('down');
-  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);
-  el.addEventListener('click',e=>{if(Date.now()-lastDown<1000)return;fn(e)}); // keyboard / switch access
+  handlers.set(el,fn);
+  el.addEventListener('click',e=>{if(Date.now()-lastDown<1000)return;if(fn(e)===false)nudge(el)}); // keyboard / switch access
 }
+// Little fingers miss: a touch in a gap goes to the closest picture, and a finger that slides onto a picture counts too.
+const NEAR=70,fresh=new Set();
+function closest(x,y){
+  let best=null,d=NEAR;
+  document.querySelectorAll('#app button').forEach(b=>{
+    if(!handlers.has(b)||!b.offsetParent)return;const q=b.getBoundingClientRect();
+    const k=Math.hypot(Math.max(q.left-x,0,x-q.right),Math.max(q.top-y,0,y-q.bottom));if(k<d){d=k;best=b}});
+  return best&&main.contains(best)?best:null; // never go home by accident
+}
+const release=e=>{fresh.delete(e.pointerId);if(!e.isPrimary)return;document.querySelectorAll('.down').forEach(b=>b.classList.remove('down'))};
+document.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;e.preventDefault();ac();ripple(e.clientX,e.clientY);
+  const on=e.target.closest?.('button'),b=on&&handlers.has(on)?on:closest(e.clientX,e.clientY);
+  if(b)press(b,e);else fresh.add(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+  if(!fresh.has(e.pointerId))return;
+  const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('button');
+  if(b&&main.contains(b)&&handlers.has(b)){fresh.delete(e.pointerId);press(b,e)}
+});
+document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release);
+function ripple(x,y){const c=document.createElement('i');c.className='touch';c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),450)}
 const tapAll=(sel,fn)=>main.querySelectorAll(sel).forEach(b=>tap(b,()=>fn(b)));
 document.addEventListener('contextmenu',e=>e.preventDefault());
 ['gesturestart','gesturechange','dblclick'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
@@ -391,7 +422,7 @@ function soundGame(){
   say('Who says this?');after(1300,play);
   tap(hear,play);
   tapAll('.acard',b=>{
-    if(busy)return;const k=b.dataset.k;
+    if(busy)return false;const k=b.dataset.k;
     if(k===t.k){busy=true;timers.forEach(clearTimeout);timers=[];b.classList.add('yes');state.animalLvl++;save();reward(`The ${t.k} says ${t.says}!`);later('sounds',2800)}
     else{miss(b,`.acard[data-k="${t.k}"]`);stopAnimal();say(`That's the ${k}. Listen!`);timers.forEach(clearTimeout);timers=[];after(1500,play)}
   });
@@ -451,8 +482,8 @@ function bubbleGame(){
   all.forEach(fill);
   say('Pop the bubbles!');
   tapAll('.bub',b=>{
-    if(b.classList.contains('gone'))return;
-    b.classList.add('gone');popSound();say(b.dataset.c+'!');after(1100,()=>fill(b));
+    if(b.classList.contains('gone'))return false;
+    b.classList.add('gone');popSound();say(b.dataset.c+'!');after(500,()=>fill(b));
   });
 }
 
@@ -465,7 +496,7 @@ function peekGame(){
   const hide=b=>{b.classList.remove('up');b.setAttribute('aria-label','bush');b.dataset.k='';if(open===b)open=null};
   say('Peekaboo! Who is hiding?');
   tapAll('.bush',b=>{
-    if(open===b&&talking)return;
+    if(open===b&&talking)return false;
     const mine=++turn;
     timers.forEach(clearTimeout);timers=[];hush()
     if(open!==b){
@@ -518,7 +549,7 @@ function threeGame(){
   say(`Tap the ${name}!`,true);
   let c=0;
   tapAll('.big3',b=>{
-    if(b.classList.contains('on')){if(c<n){hush();sayNum(+b.querySelector('b').textContent)}return}
+    if(b.classList.contains('on')){if(c===n)return false;hush();sayNum(+b.querySelector('b').textContent);return}
     b.classList.add('on');c++;b.firstElementChild.insertAdjacentHTML('beforeend',`<b>${c}</b>`);tick(c*2);
     if(c<n){sayNum(c);return}
     sayNum(c,()=>{main.querySelector('.trio').classList.add('done');chime();confetti(16);say(`${words[n-1]} ${name}! Yay!`);later('three',3200)});
@@ -526,6 +557,13 @@ function threeGame(){
 }
 
 /* counting */
+function fitItems(){
+  const st=$('.stage'),n=main.querySelectorAll('.item').length;if(!n)return;
+  const W=st.clientWidth-28,H=st.clientHeight-28,g=10;let best=0;
+  for(let c=1;c<=n;c++){const rows=Math.ceil(n/c);best=Math.max(best,Math.min((W-g*(c-1))/c,(H-g*(rows-1))/rows))}
+  st.style.setProperty('--it',Math.floor(Math.min(best,260)-.5)+'px');
+}
+addEventListener('resize',()=>fitItems());
 function countGame(){
   preloadNums();
   const max=Math.min(10,5+Math.floor(state.countLvl/5));
@@ -535,6 +573,7 @@ function countGame(){
   const q=`How many ${NAMES[kind]}?`;
   main.innerHTML=`<div class="prompt">${q}</div><div class="stage">${Array.from({length:n},(_,i)=>`<button class="item" data-i="${i}" aria-label="${kind}">${SPR[kind]}</button>`).join('')}</div><div class="answers">${list.map(v=>`<button class="ans" data-v="${v}"><span class="num">${v}</span></button>`).join('')}</div>`;
   say(q+' Tap to count.',true);lastPrompt=q;
+  fitItems();
   let counted=0,run=0,helping=false;
   main.dataset.miss=0;
   const items=[...main.querySelectorAll('.item')];
@@ -553,12 +592,12 @@ function countGame(){
   };
   replay=()=>{stopHelp();say(q)};
   tapAll('.item',b=>{
-    if(busy||helping)return;
+    if(busy||helping)return false;
     if(b.classList.contains('on')){hush();sayNum(+b.querySelector('.n').textContent);return}
     mark(b);sayNum(counted);
   });
   tapAll('.ans',b=>{
-    if(busy)return;const v=+b.dataset.v;stopHelp();
+    if(busy)return false;const v=+b.dataset.v;stopHelp();
     if(v===n){busy=true;b.classList.add('yes');state.countLvl++;save();reward('',n);later('count',2600)}
     else{miss(b,`.ans[data-v="${n}"]`);say(`That's ${v}. Let's count them together!`,false,countAll)}
   });
@@ -571,10 +610,10 @@ function shapeGame(){
   const others=shuffle(keys.filter(k=>k!==t)).slice(0,2);const list=shuffle([t,...others]);
   const cols=shuffle(Object.values(COLORS));
   const q=`Find the ${t}!`;
-  main.innerHTML=`<div class="prompt">${q}</div><div class="stage" style="background:none;box-shadow:none;padding:0"><div class="answers big" style="width:100%;grid-template-columns:minmax(0,1fr);gap:14px;margin:0">${list.map((k,i)=>`<button class="ans" data-k="${k}" aria-label="${k}" style="aspect-ratio:auto;height:clamp(110px,20vh,190px)">${shapeSvg(k,cols[i])}</button>`).join('')}</div></div>`;
+  main.innerHTML=`<div class="prompt">${q}</div><div class="stage" style="background:none;box-shadow:none;padding:0"><div class="answers big fill">${list.map((k,i)=>`<button class="ans" data-k="${k}" aria-label="${k}">${shapeSvg(k,cols[i])}</button>`).join('')}</div></div>`;
   say(q,true);main.dataset.miss=0;
   tapAll('.ans',b=>{
-    if(busy)return;const k=b.dataset.k;
+    if(busy)return false;const k=b.dataset.k;
     if(k===t){busy=true;b.classList.add('yes');reward(`That's the ${t}!`);later('shapes',2100)}
     else{miss(b,`.ans[data-k="${t}"]`);say(`That's a ${k}. Find the ${t}!`)}
   });
@@ -586,10 +625,10 @@ function colorGame(){
   const keys=Object.keys(COLORS);let t;do t=pick(keys);while(t===lastColor);lastColor=t;
   const list=shuffle([t,...shuffle(keys.filter(k=>k!==t)).slice(0,2)]);
   const q=`Find ${t}!`;
-  main.innerHTML=`<div class="prompt">Find <span class="chip" style="background:${COLORS[t]}"></span> ${t}!</div><div class="stage" style="background:none;box-shadow:none;padding:0"><div class="answers big" style="width:100%;grid-template-columns:minmax(0,1fr);gap:14px;margin:0">${list.map(k=>`<button class="ans" data-k="${k}" aria-label="${k}" style="aspect-ratio:auto;height:clamp(110px,20vh,190px)">${blob(COLORS[k])}</button>`).join('')}</div></div>`;
+  main.innerHTML=`<div class="prompt">Find <span class="chip" style="background:${COLORS[t]}"></span> ${t}!</div><div class="stage" style="background:none;box-shadow:none;padding:0"><div class="answers big fill">${list.map(k=>`<button class="ans" data-k="${k}" aria-label="${k}">${blob(COLORS[k])}</button>`).join('')}</div></div>`;
   say(q,true);main.dataset.miss=0;
   tapAll('.ans',b=>{
-    if(busy)return;const k=b.dataset.k;
+    if(busy)return false;const k=b.dataset.k;
     if(k===t){busy=true;b.classList.add('yes');reward(`That's ${t}!`);later('colors',2000)}
     else{miss(b,`.ans[data-k="${t}"]`);say(`That's ${k}. Find ${t}!`)}
   });
@@ -604,28 +643,29 @@ function mixGame(){
   <svg id="bowl" viewBox="0 0 300 200" aria-hidden="true">
     <ellipse cx="150" cy="190" rx="120" ry="9" fill="rgba(0,0,0,.15)"/>
     <path d="M20 70h260c0 70-58 115-130 115S20 140 20 70Z" fill="#fdf7ea" stroke="#e7dcc4" stroke-width="5"/>
-    <g id="swirlG"><ellipse id="fill" cx="150" cy="78" rx="118" ry="22" fill="#f1e8d2"/>
-    <circle id="drop1" cx="120" cy="78" r="0" fill="none"/><circle id="drop2" cx="180" cy="78" r="0" fill="none"/></g>
-    <ellipse cx="150" cy="70" rx="130" ry="14" fill="none" stroke="#e7dcc4" stroke-width="6"/>
+    <ellipse id="fill" cx="150" cy="71" rx="128" ry="32" fill="#f1e8d2"/>
+    <!-- a flat round surface seen from the side: the paints swirl inside it and never leave the bowl -->
+    <g transform="translate(150 71) scale(1 .234)"><g id="swirlG"><circle id="drop1" cx="-56" cy="0" r="0" fill="none"/><circle id="drop2" cx="56" cy="0" r="0" fill="none"/></g></g>
+    <ellipse cx="150" cy="70" rx="128" ry="32" fill="none" stroke="#e7dcc4" stroke-width="6"/>
     <path d="M44 100c10 40 40 64 70 72" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>
   </svg>
   <div class="pots">${Object.entries(PAINT).map(([k,c])=>`<button class="pot" data-k="${k}" aria-label="${k}" style="background:${c}"></button>`).join('')}</div></div>`;
   let picks=[];
   const fill=$('#fill'),d1=$('#drop1'),d2=$('#drop2'),lab=$('#mixLabel');
-  const reset=()=>{picks=[];fill.setAttribute('fill','#f1e8d2');[d1,d2].forEach(d=>d.setAttribute('r',0));lab.textContent='';main.querySelectorAll('.pot').forEach(p=>p.classList.remove('used'))};
+  const reset=()=>{picks=[];fill.classList.remove('blend');$('#swirlG').classList.remove('spin');fill.setAttribute('fill','#f1e8d2');[d1,d2].forEach(d=>d.setAttribute('r',0));lab.textContent='';main.querySelectorAll('.pot').forEach(p=>p.classList.remove('used'))};
   say('Pick two paints to mix!');
   tapAll('.pot',b=>{
-    if(busy)return;if(picks.length===2)reset();
+    if(busy)return false;if(picks.length===2)reset();
     const k=b.dataset.k;picks.push(k);b.classList.add('used');tick(picks.length);
-    const d=picks.length===1?d1:d2;d.setAttribute('fill',PAINT[k]);d.setAttribute('r',26);
+    const d=picks.length===1?d1:d2;d.setAttribute('fill',PAINT[k]);d.setAttribute('r',52);
     if(picks.length===1){lab.textContent=k;say(k);return}
     busy=true;const [a,c]=picks;const key=[a,c].sort().join('+');
     let name,col;if(a===c){name=a;col=PAINT[a]}else[name,col]=MIX[key];
     const g=$('#swirlG');g.classList.remove('spin');void g.getBoundingClientRect();g.classList.add('spin');
     lab.textContent=`${a} + ${c}`;say(`${a} and ${c}...`);
-    setTimeout(()=>{fill.setAttribute('fill',col);[d1,d2].forEach(x=>x.setAttribute('r',0));lab.textContent=`= ${name}!`;
+    after(1100,()=>{fill.classList.add('blend');fill.setAttribute('fill',col);[d1,d2].forEach(x=>x.setAttribute('r',0));lab.textContent=`= ${name}!`;
       state.stars++;save();$('#starN').textContent=state.stars;chime();
-      say(a===c?`${a} and ${a} stays ${a}!`:`${a} and ${c} make ${name}!`);busy=false},1100);
+      say(a===c?`${a} and ${a} stays ${a}!`:`${a} and ${c} make ${name}!`);busy=false});
   });
 }
 
