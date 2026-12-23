@@ -476,7 +476,7 @@ function countGame(){
   tapAll('.ans',b=>{
     if(busy)return;const v=+b.dataset.v;
     if(v===n){busy=true;b.classList.add('yes');state.countLvl++;save();reward(`${n}!`);later('count',2000)}
-    else{miss(b,`.ans[data-v="${n}"]`);say(`Let's count them together!`)}
+    else{miss(b,`.ans[data-v="${n}"]`);say(`That's ${v}. Let's count them together!`)}
   });
 }
 
