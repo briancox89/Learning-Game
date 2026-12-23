@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Little play lab</title>
-<meta name="claude:search" content="A touch-friendly learning game for preschoolers with six mini-games: counting objects, finding shapes, finding colors, mixing paint colors in a bowl, tapping animals to hear their sounds, and guessing which animal made a sound. Big buttons, spoken prompts, cheerful stars and confetti, no failing. Like an early-learning toddler app.">
+<meta name="claude:search" content="A touch-friendly learning game for preschoolers with six mini-games: counting objects, finding shapes, finding colors, mixing paint colors in a bowl, tapping animals to hear their sounds, and guessing which animal made a sound. Also a gentle Little ones set for age 2: popping bubbles, peekaboo animals and counting to three. Big buttons, spoken prompts, cheerful stars and confetti, no failing. Like an early-learning toddler app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -105,6 +105,37 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 .zc.talk svg{animation:talk .3s ease-in-out 4}
 @keyframes talk{50%{transform:scale(1.12) rotate(-4deg)}}
 @media (orientation:landscape) and (max-height:620px){.zoo{grid-template-columns:repeat(6,minmax(0,1fr))}.acards{grid-template-columns:repeat(3,minmax(0,1fr))}.acard{flex-direction:column;gap:2px}.acard span{min-width:0;text-align:center}.hear{width:80px;height:80px;margin:0 auto 8px}}
+/* little ones (age 2): few things, very big, nothing to get wrong */
+#little{height:76px;border-radius:38px;background:var(--card);box-shadow:0 5px 0 rgba(0,0,0,.18);display:flex;align-items:center;gap:8px;padding:0 22px 0 12px;font-size:24px;font-weight:800;white-space:nowrap}
+#little svg{width:52px;height:52px;flex:none}
+#little.down,#little:active{transform:translateY(3px) scale(.96);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.menu.three{grid-template-columns:minmax(0,1fr);padding-top:14px}
+.lgrid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;min-height:0;padding:8px 0}
+.bub{display:grid;place-items:center;min-height:0;container-type:size}
+.bub i{display:block;width:min(94cqw,94cqh);aspect-ratio:1;border-radius:50%;border:5px solid rgba(255,255,255,.9);background:radial-gradient(ellipse 17% 12% at 32% 26%,#fff 60%,transparent 100%),var(--c);box-shadow:inset 0 -14px 0 rgba(0,0,0,.12),0 6px 0 rgba(0,0,0,.12);animation:rise .9s ease-out both,drift 4s ease-in-out .9s infinite}
+.bub:nth-child(even) i{animation-duration:1.1s,4.8s;animation-delay:0s,1.1s}
+.bub.gone i{animation:burstb .25s ease-out forwards}
+@keyframes rise{from{transform:translateY(60vh)}}
+@keyframes drift{50%{transform:translateY(-10px)}}
+@keyframes burstb{to{transform:scale(1.35);opacity:0}}
+.bush{position:relative;min-height:0;container-type:size;overflow:hidden;border-radius:30px}
+.bush span{position:absolute;left:50%;bottom:0;width:min(96cqw,82cqh);aspect-ratio:1;transform:translateX(-50%)}
+.bush svg{position:absolute;overflow:visible}
+.bush .who{width:66%;left:17%;top:34%;opacity:0;transition:top .35s cubic-bezier(.3,1.5,.6,1),opacity .1s .2s}
+.bush.up .who{top:-7%;opacity:1;transition-delay:0s}
+.bush .leaf{width:100%;left:0;bottom:0}
+.bush:not(.up) .leaf{animation:rustle 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.bush:nth-child(2) .leaf{animation-delay:.9s}.bush:nth-child(3) .leaf{animation-delay:1.8s}.bush:nth-child(4) .leaf{animation-delay:2.7s}
+@keyframes rustle{0%,80%,100%{transform:rotate(0)}85%,95%{transform:rotate(-2.5deg)}90%{transform:rotate(2.5deg)}}
+.trio{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;padding:8px 0}
+.big3{flex:1;min-height:0;position:relative;container-type:size;display:grid;place-items:center}
+.big3 span{position:relative;display:block;width:min(96cqw,96cqh);aspect-ratio:1;transition:transform .2s}
+.big3 svg{width:100%;height:100%}
+.big3.on span{animation:pop .4s}
+.big3 b{position:absolute;right:0;bottom:4%;width:38%;aspect-ratio:1;border-radius:50%;background:#1f2433;color:#fff;border:5px solid #fff;display:grid;place-items:center;font-size:min(24cqw,24cqh);line-height:1;font-weight:800}
+.trio.done .big3 span{animation:pop .5s 2}
+@media (orientation:landscape){.menu.three{grid-template-columns:repeat(3,minmax(0,1fr))}.lgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{flex-direction:row}}
+@media (orientation:landscape) and (max-height:620px){.menu.three .tile{flex-direction:column}.menu.three .tile svg{flex:1;width:88%}.lgrid:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -114,6 +145,7 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
   <header>
     <button class="round" id="home" aria-label="Home" hidden><svg viewBox="0 0 32 32"><path d="M4 16 16 5l12 11h-4v11h-6v-7h-4v7H8V16Z" fill="#ff6b5a"/></svg></button>
     <button class="round" id="say" aria-label="Say it again" hidden><svg viewBox="0 0 32 32"><path d="M5 12h6l8-6v20l-8-6H5Z" fill="#3a86ff"/><path d="M23 10c3 3 3 9 0 12M26 7c5 5 5 13 0 18" stroke="#3a86ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
+    <button id="little" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14q-4-10 4-12M52 14q4-8 10-6" stroke="#e0a400" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="54" r="40" fill="#ffd23f"/><circle cx="35" cy="48" r="6" fill="#1f2433"/><circle cx="65" cy="48" r="6" fill="#1f2433"/><path d="M40 60h20l-10 13Z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="3" stroke-linejoin="round"/></svg><span>Little ones</span></button>
     <div id="stars" aria-label="Stars"><svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffcf3f" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/></svg><span id="starN">0</span></div>
   </header>
   <main id="main"></main>
@@ -163,9 +195,12 @@ const praise=['Great job!','Yay!','You did it!','Super!','Wow, well done!','Hoor
 function reward(extra){
   state.stars++;save();$('#starN').textContent=state.stars;const s=$('#stars');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');
   chime();say((extra?extra+' ':'')+praise[Math.floor(Math.random()*praise.length)]);
-  const cols=['#ff5a5f','#ffcf3f','#3a86ff','#2ec4b6','#ff8fab','#9b5de5'];
   const bu=document.createElement('div');bu.id='burst';bu.innerHTML=`<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffcf3f" stroke="#e0a400" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16.5" cy="19" r="1.4" fill="#1f2433"/><circle cx="23.5" cy="19" r="1.4" fill="#1f2433"/><path d="M17 23q3 3 6 0" stroke="#1f2433" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`;document.querySelector('#burst')?.remove();document.body.appendChild(bu);setTimeout(()=>bu.remove(),1400);
-  for(let i=0;i<40;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}
+  confetti(40);
+}
+function confetti(n){
+  const cols=['#ff5a5f','#ffcf3f','#3a86ff','#2ec4b6','#ff8fab','#9b5de5'];
+  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}
 }
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -334,14 +369,96 @@ const GAMES=[
  {id:'sounds',label:'Sounds',bg:'#06a77d',art:`<svg viewBox="0 0 130 80"><g transform="translate(4 6) scale(.68)">${inner(ANI.cow)}</g><path d="M82 14h40a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H96l-10 10 2-10h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z" fill="#fff"/><text x="102" y="40" text-anchor="middle" font-size="24" font-weight="800" fill="#06a77d" font-family="Baloo 2,system-ui,sans-serif">?</text></svg>`,say:'Who says that?'}
 ];
 
+const bubbleArt=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="3"/><ellipse cx="${x-r*.35}" cy="${y-r*.42}" rx="${r*.22}" ry="${r*.15}" fill="#fff"/>`;
+const BUSH='<path d="M12 97C0 95-1 78 9 73 5 58 20 49 31 54 36 41 62 40 68 53 82 48 96 59 91 73 102 79 100 95 88 97Z" fill="#3fa24a"/><path d="M12 97C0 95-1 78 9 73c2 12 14 17 26 12 12 8 28 6 34-2 10 5 20 0 22-10 11 6 9 22-3 24Z" fill="#2f8540"/><circle cx="28" cy="67" r="4" fill="#ff8fab"/><circle cx="52" cy="58" r="4" fill="#ffcf3f"/><circle cx="74" cy="68" r="4" fill="#ff8fab"/><circle cx="50" cy="78" r="4" fill="#fff"/>';
+const LITTLE=[
+ {id:'bubbles',label:'Bubbles',bg:'#3a86ff',art:`<svg viewBox="0 0 130 80">${bubbleArt(28,46,22,COLORS.red)}${bubbleArt(68,28,20,COLORS.yellow)}${bubbleArt(102,50,23,COLORS.green)}</svg>`},
+ {id:'peek',label:'Peekaboo',bg:'#f4a261',art:`<svg viewBox="0 0 130 80"><g transform="translate(37 0) scale(.55)">${inner(ANI.cat)}</g><g transform="translate(25 0) scale(.8)">${BUSH}</g></svg>`},
+ {id:'three',label:'1 2 3',bg:'#9b5de5',art:`<svg viewBox="0 0 140 80">${[0,44,88].map(x=>`<g transform="translate(${x} 14) scale(.52)">${inner(SPR.duck)}</g>`).join('')}</svg>`}
+];
+let backTo='home';
 function show(id){
   busy=false;clearTimeout(nextT);timers.forEach(clearTimeout);timers=[];replay=null;stopAnimal();try{speechSynthesis.cancel()}catch(e){}
-  const home=id==='home';$('#home').hidden=home;$('#say').hidden=home||id==='mix'||id==='zoo';
-  ({home:homeScreen,count:countGame,shapes:shapeGame,colors:colorGame,mix:mixGame,zoo:zooGame,sounds:soundGame})[id]();
+  const home=id==='home',little=id==='little'||LITTLE.some(g=>g.id===id);
+  $('#home').hidden=home;$('#little').hidden=!home;$('#stars').hidden=little;
+  $('#say').hidden=home||id==='mix'||id==='zoo'||little&&id!=='three';
+  backTo=little&&id!=='little'?'little':'home';
+  ({little:littleScreen,bubbles:bubbleGame,peek:peekGame,three:threeGame,home:homeScreen,count:countGame,shapes:shapeGame,colors:colorGame,mix:mixGame,zoo:zooGame,sounds:soundGame})[id]();
 }
 function homeScreen(){
   main.innerHTML=`${mascot}<h1>Let's play!</h1><p class="sub">Tap a game</p><div class="menu">${GAMES.map(g=>`<button class="tile" data-g="${g.id}" style="background:${g.bg}">${g.art}<span>${g.label}</span></button>`).join('')}</div>`;
   tapAll('.tile',b=>{const g=GAMES.find(x=>x.id===b.dataset.g);say(g.say);show(g.id)});
+}
+
+/* little ones: a separate, calmer set for age 2. No questions, no wrong answers, no stars to count. */
+function littleScreen(){
+  preloadAnimals();
+  main.innerHTML=`<div class="menu three">${LITTLE.map(g=>`<button class="tile" data-g="${g.id}" style="background:${g.bg}">${g.art}<span>${g.label}</span></button>`).join('')}</div>`;
+  tapAll('.tile',b=>show(b.dataset.g));
+}
+
+/* little ones: pop the bubbles */
+const popSound=()=>{const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1100,t+.08);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.15)};
+function bubbleGame(){
+  const keys=Object.keys(COLORS).filter(k=>k!=='brown');
+  main.innerHTML=`<div class="lgrid six">${'<button class="bub"></button>'.repeat(6)}</div>`;
+  const all=[...main.querySelectorAll('.bub')];
+  const fill=b=>{
+    const c=pick(keys.filter(k=>!all.some(o=>o!==b&&o.dataset.c===k)));
+    b.dataset.c=c;b.setAttribute('aria-label',c+' bubble');b.classList.remove('gone');b.innerHTML=`<i style="--c:${COLORS[c]}"></i>`;
+  };
+  all.forEach(fill);
+  say('Pop the bubbles!');
+  tapAll('.bub',b=>{
+    if(b.classList.contains('gone'))return;
+    b.classList.add('gone');popSound();say(b.dataset.c+'!');after(1100,()=>fill(b));
+  });
+}
+
+/* little ones: peekaboo animals */
+function peekGame(){
+  preloadAnimals();
+  main.innerHTML=`<div class="lgrid">${'<button class="bush" aria-label="bush"><span><svg class="who" viewBox="0 0 100 100"></svg><svg class="leaf" viewBox="0 0 100 100">'.concat(BUSH,'</svg></span></button>').repeat(4)}</div>`;
+  const all=[...main.querySelectorAll('.bush')];
+  let open=null,talking=false,turn=0;
+  const hide=b=>{b.classList.remove('up');b.setAttribute('aria-label','bush');b.dataset.k='';if(open===b)open=null};
+  say('Peekaboo! Who is hiding?');
+  tapAll('.bush',b=>{
+    if(open===b&&talking)return;
+    const mine=++turn;
+    timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
+    if(open!==b){
+      const last=open&&open.dataset.k||main.dataset.last;
+      if(open)hide(open);
+      const k=pick(ANIMALS.filter(x=>x.k!==last)).k;
+      b.dataset.k=main.dataset.last=k;b.querySelector('.who').innerHTML=inner(ANI[k]);
+      b.setAttribute('aria-label',k);b.classList.add('up');open=b;
+    }
+    talking=true;const k=b.dataset.k;
+    animalSound(k,d=>{
+      if(mine!==turn||!b.isConnected)return;
+      after(d*1000+150,()=>{talking=false;say(`Peekaboo! It's the ${k}!`)});
+      after(d*1000+5000,()=>hide(b));
+    });
+  });
+}
+
+/* little ones: count to three */
+let lastThree='',lastThing='';
+function threeGame(){
+  let n,kind;do n=1+Math.floor(Math.random()*3);while(n===lastThree);do kind=pick(Object.keys(SPR));while(kind===lastThing);
+  lastThree=n;lastThing=kind;
+  const words=['One','Two','Three'],name=n===1?kind:NAMES[kind];
+  main.innerHTML=`<div class="trio">${`<button class="big3" aria-label="${kind}"><span>${SPR[kind]}</span></button>`.repeat(n)}</div>`;
+  say(`Tap the ${name}!`,true);
+  let c=0;
+  tapAll('.big3',b=>{
+    if(b.classList.contains('on'))return;
+    b.classList.add('on');c++;b.firstElementChild.insertAdjacentHTML('beforeend',`<b>${c}</b>`);tick(c*2);say(words[c-1]+'!');
+    if(c<n)return;
+    after(1000,()=>{main.querySelector('.trio').classList.add('done');chime();confetti(16);say(`${words[n-1]} ${name}! Yay!`)});
+    later('three',4200);
+  });
 }
 
 /* counting */
@@ -428,7 +545,8 @@ function mixGame(){
   });
 }
 
-tap($('#home'),()=>show('home'));
+tap($('#home'),()=>show(backTo));
+tap($('#little'),()=>show('little'));
 tap($('#say'),()=>replay?replay():say(lastPrompt));
 function start(d){if(!(d&&typeof d.stars==='number'))d=load();if(d&&typeof d.stars==='number'){state.stars=d.stars;state.countLvl=d.countLvl||0;state.animalLvl=d.animalLvl||0}$('#starN').textContent=state.stars;show('home')}
 window.claude?.hot?.snapshot?.(()=>state);

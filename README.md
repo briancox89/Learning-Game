@@ -1,6 +1,6 @@
 # Little Play Lab
 
-A simple, colorful learning game for kids aged 3 to 5. It works best on a tablet or phone.
+A simple, colorful learning game for kids aged 3 to 5, with a gentle "Little ones" set for age 2. It works best on a tablet or phone.
 
 **▶ Play here: https://briancox89.github.io/Learning-Game/**
 
@@ -12,6 +12,16 @@ A simple, colorful learning game for kids aged 3 to 5. It works best on a tablet
 - **Color mixing:** mix two paints and see what new color you get
 - **Animals:** tap any of 11 animals to hear the sound it makes
 - **Sounds:** listen to an animal sound and tap the animal that made it (starts with cow, duck, cat, lion and monkey, then adds more)
+
+### Little ones (age 2)
+
+Tap **Little ones** at the top of the home screen. Nothing here can be answered wrong.
+
+- **Bubbles:** tap to pop a bubble and hear its color
+- **Peekaboo:** tap a bush to see and hear which animal is hiding
+- **1 2 3:** tap one, two or three big pictures and count along
+
+The home button goes back to the Little ones screen first, then to the main home screen.
 
 The game reads the questions aloud using the device's built-in voice, so turn the sound on.
 
