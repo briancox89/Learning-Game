@@ -24,6 +24,10 @@ Tap **Little ones** at the top of the home screen. Nothing here can be answered 
 
 The home button goes back to the Little ones screen first, then to the main home screen.
 
+### Use your own voice
+
+Press and hold the small microphone at the top of the home screen. You can record your own numbers, letters, colors and animal sounds, and go back to the originals at any time. Recordings stay on your device and are never uploaded. Add the game to your Home Screen first and record there.
+
 The game reads the questions aloud using the device's built-in voice, so turn the sound on.
 
 ## Sharing
