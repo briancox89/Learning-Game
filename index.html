@@ -150,6 +150,39 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
 .trio.done .big3 span{animation:pop .5s 2}
 @media (orientation:landscape){.lgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{flex-direction:row}}
 @media (orientation:landscape) and (max-height:620px){.menu.lit{grid-template-columns:repeat(4,minmax(0,1fr))}.prompt{margin:-68px 170px 12px;min-height:56px;font-size:28px;pointer-events:none}.turns{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));padding:0;width:200px}.menu.lit .tile{flex-direction:column}.menu.lit .tile svg{flex:1;width:88%}.lgrid:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* grown-ups: record your own voice. Tucked away behind a press-and-hold. */
+#grown{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center;flex:none;margin-left:auto;position:relative}
+#grown svg{width:30px;height:30px}
+#grown:not([hidden])+#stars{margin-left:0}
+#grown.holding{background:#fff;animation:hold 1.5s linear forwards}
+@keyframes hold{to{box-shadow:0 0 0 9px #ffcf3f}}
+@media (max-width:420px){header{gap:8px}#little{font-size:20px;gap:4px;padding:0 14px 0 8px}#little svg{width:40px;height:40px}#grown{width:46px;height:46px}}
+@media (max-width:340px){#little{font-size:18px}#little svg{width:30px;height:30px}#stars{font-size:26px;padding:6px 12px 6px 8px}#stars svg{width:30px;height:30px}}
+.vx{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.vtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vtab{height:44px;border-radius:22px;background:rgba(255,255,255,.6);font-size:clamp(14px,4.4vw,17px);font-weight:800}
+.vtab.sel{background:var(--card);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.vgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
+.vc{background:var(--card);border-radius:14px;min-height:0;display:grid;place-items:center;position:relative;font-size:24px;font-weight:800;border:4px solid transparent;padding:2px;overflow:hidden}
+.vc svg{width:100%;height:100%;max-height:56px;min-height:0}
+.vc.sel{border-color:#1f2433}
+.vc.own::after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#2fbf4a}
+.vpanel{background:var(--card);border-radius:22px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.vpanel b{font-size:20px;line-height:1.2}
+.vbtns{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.vbtns button,.vall{min-height:52px;border-radius:18px;background:#e8ecf4;font-size:17px;font-weight:800;line-height:1.1;padding:4px 6px}
+.vbtns .rec{background:#e5383b;color:#fff}
+.vbtns button:disabled{opacity:.4}
+.vnote{font-size:14px;line-height:1.3;margin:0}
+.vsteps{margin:auto 0;background:var(--card);border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.vsteps h2{margin:0;font-size:22px;line-height:1.15;text-align:center}
+.vsteps ol{margin:0;padding-left:24px;font-size:17px;line-height:1.35}
+.vsteps li{margin-bottom:6px}.vsteps li svg{width:20px;height:20px;vertical-align:-3px}
+.vsteps .vnote{text-align:center}
+.vsteps .vall{min-height:48px;font-size:16px}
+@media (orientation:landscape) and (max-height:620px){.vsteps{margin:0;padding:8px 16px;gap:4px}.vsteps h2{font-size:19px}.vsteps ol{font-size:14px}.vsteps li{margin:0}.vsteps .vall{min-height:40px}.vsteps .vnote{font-size:12px}}
+.vall{min-height:36px;font-size:14px;align-self:center;padding:4px 16px}
+@media (orientation:landscape) and (max-height:620px){.vx{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.vtabs{grid-column:1/-1}.vgrid{--cols:var(--wide)!important}.vpanel{justify-content:center;overflow:hidden}.vnote{font-size:13px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -160,6 +193,7 @@ h1{margin:4px 0 0;text-align:center;font-size:clamp(38px,9vw,54px);line-height:1
     <button class="round" id="home" aria-label="Home" hidden><svg viewBox="0 0 32 32"><path d="M4 16 16 5l12 11h-4v11h-6v-7h-4v7H8V16Z" fill="#ff6b5a"/></svg></button>
     <button class="round" id="say" aria-label="Say it again" hidden><svg viewBox="0 0 32 32"><path d="M5 12h6l8-6v20l-8-6H5Z" fill="#3a86ff"/><path d="M23 10c3 3 3 9 0 12M26 7c5 5 5 13 0 18" stroke="#3a86ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
     <button id="little" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14q-4-10 4-12M52 14q4-8 10-6" stroke="#e0a400" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="54" r="40" fill="#ffd23f"/><circle cx="35" cy="48" r="6" fill="#1f2433"/><circle cx="65" cy="48" r="6" fill="#1f2433"/><path d="M40 60h20l-10 13Z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="3" stroke-linejoin="round"/></svg><span>Little ones</span></button>
+    <button id="grown" aria-label="Grown-ups: press and hold to record your own voice" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="4" width="8" height="15" rx="4" fill="#1f2433"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5M11 28h10" stroke="#1f2433" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
     <div id="stars" aria-label="Stars"><svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffcf3f" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/></svg><span id="starN">0</span></div>
   </header>
   <main id="main"></main>
@@ -215,9 +249,9 @@ const after=(ms,fn)=>timers.push(setTimeout(fn,ms));
 /* ---------- sound ---------- */
 // iPhones mute made-on-device sounds when the ring switch is on silent (the voice still talks).
 // Asking for "playback" audio, and keeping a silent track playing, lets the sounds through like a video would.
-let unlockEl=null;
+let unlockEl=null,recording=false;
 function silentWav(){const n=4410,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
-function unlock(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+function unlock(){if(recording)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
   try{if(!unlockEl){unlockEl=document.createElement('audio');unlockEl.src=silentWav();unlockEl.loop=true;unlockEl.setAttribute('playsinline','');unlockEl.setAttribute('x-webkit-airplay','deny');unlockEl.preload='auto'}if(unlockEl.paused)unlockEl.play().catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){unlockEl&&unlockEl.pause()}});
 function ac(){try{unlock();if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume().catch(()=>{});}catch(e){}return actx}
@@ -264,7 +298,7 @@ function sayNum(n,done){
 document.addEventListener('pointerup',()=>{try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}},{once:true,capture:true});
 
 // Color names use the recordings in sounds/color-*.m4a. Colors with no recording (brown) use the device voice.
-const COLORCLIPS=['red','blue','yellow','green','purple','orange','white','light-blue','light-yellow','pink'].map(c=>'color-'+c);
+const COLORCLIPS=['brown','red','blue','yellow','green','purple','orange','white','light-blue','light-yellow','pink'].map(c=>'color-'+c);
 const colorClip=c=>'color-'+c.replace(' ','-'),preloadColors=()=>COLORCLIPS.forEach(loadReal);
 // Says words and recorded colors one after another. '#red' means the color red.
 function sayParts(parts,done){
@@ -407,7 +441,30 @@ const bufs={},loading={};
 function loadReal(k){
   if(bufs[k]||loading[k]||!REAL.includes(k)&&!NUMCLIPS.includes(k)&&!/^abc-[a-z]$/.test(k)&&!COLORCLIPS.includes(k))return loading[k]||Promise.resolve();
   const a=ac();if(!a)return Promise.resolve();
-  return loading[k]=fetch('sounds/'+k+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>a.decodeAudioData(ab,ok,no))).then(b=>{bufs[k]=b}).catch(()=>{loading[k]=null});
+  // a family recording saved on this device wins over the built-in sound
+  const builtIn=()=>{if(k==='color-brown')throw 0;return fetch('sounds/'+k+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})};
+  const p=customReady.then(()=>custom[k]?custom[k].slice(0):builtIn()).then(ab=>new Promise((ok,no)=>a.decodeAudioData(ab,ok,no))).then(b=>{if(loading[k]===p)bufs[k]=b}).catch(()=>{if(loading[k]===p)loading[k]=null});
+  return loading[k]=p;
+}
+/* ---------- family recordings, kept only on this device ---------- */
+const custom={};
+const store=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('playlab-voices',1);o.onupgradeneeded=()=>o.result.createObjectStore('clips');o.onerror=()=>no(o.error);o.onsuccess=()=>{const db=o.result,t=db.transaction('clips',mode),out=fn(t.objectStore('clips'));t.oncomplete=()=>{db.close();ok(out)};t.onerror=t.onabort=()=>{db.close();no(t.error)}}});
+const customReady=store('readonly',st=>{st.openCursor().onsuccess=e=>{const c=e.target.result;if(c){custom[c.key]=c.value;c.continue()}}}).catch(()=>{});
+const forget=k=>{delete bufs[k];delete loading[k]};
+async function saveClip(k,wav){await store('readwrite',st=>{st.put(wav,k)});custom[k]=wav;forget(k);try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}}
+async function dropClips(keys){await store('readwrite',st=>{keys.forEach(k=>st.delete(k))});keys.forEach(k=>{delete custom[k];forget(k)})}
+// cut the quiet off both ends, bring the volume up, and keep it as a small WAV file
+function tidy(buf){
+  const d=buf.getChannelData(0),sr=buf.sampleRate;let peak=0;for(const v of d)peak=Math.max(peak,Math.abs(v));
+  if(peak<.03)return null;
+  const w=Math.round(sr*.01),loud=i=>{let m=0;for(let j=i;j<i+w&&j<d.length;j++)m=Math.max(m,Math.abs(d[j]));return m>peak*.08};
+  let a=0,b=d.length-w;while(a<b&&!loud(a))a+=w;while(b>a&&!loud(b))b-=w;
+  a=Math.max(0,a-w*6);b=Math.min(d.length,b+w*16);
+  const step=sr>=44100?2:1,n=Math.floor((b-a)/step),rate=Math.round(sr/step),gain=Math.min(.9/peak,12),fade=rate*.015;
+  const out=new ArrayBuffer(44+n*2),v=new DataView(out),txt=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  txt(0,'RIFF');v.setUint32(4,36+n*2,true);txt(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);txt(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){let x=0;for(let j=0;j<step;j++)x+=d[a+i*step+j]/step;x*=gain*Math.min(1,i/fade,(n-1-i)/fade);v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true)}
+  return out;
 }
 const preloadAnimals=()=>REAL.forEach(loadReal);
 function animalSound(k,done){
@@ -474,13 +531,86 @@ const LITTLE=[
  {id:'abc',label:'ABC',bg:'#06a77d',art:`<svg viewBox="0 0 140 80">${['A','B','C'].map((l,i)=>`<rect x="${4+i*46}" y="18" width="40" height="44" rx="9" fill="${[COLORS.red,COLORS.yellow,COLORS.blue][i]}" stroke="#fff" stroke-width="3"/><text x="${24+i*46}" y="51" text-anchor="middle" font-size="32" font-weight="800" fill="#fff" font-family="Baloo 2,system-ui,sans-serif">${l}</text>`).join('')}</svg>`}
 ];
 let backTo='home';
+/* ---------- grown-ups screen ---------- */
+const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+let take=null,vTab=0,vSel=0,hereAnyway=false;
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isApple=/iPad|iPhone|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const shareIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5v10h14V11h-1" stroke="#1f2433" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Recordings belong to whichever copy of the game made them, so send grown-ups to the Home Screen copy first.
+function installSteps(){
+  const steps=isApple?[`In Safari, tap Share ${shareIcon} (it may be inside the \u2022\u2022\u2022 button)`,'Choose <b>Add to Home Screen</b>, then <b>Add</b>','Open <b>Play Lab</b> from your Home Screen','Hold the microphone again to record']
+    :['Open your browser\u2019s <b>\u22ee</b> menu','Choose <b>Add to Home screen</b> or <b>Install app</b>','Open <b>Play Lab</b> from your Home Screen','Hold the microphone again to record'];
+  main.innerHTML=`<div class="vx" style="display:flex"><div class="vsteps"><h2>First, add the game to your Home Screen</h2><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="vnote">Recordings made in the browser don\u2019t move to the Home Screen game, and the browser may erase them if you stay away for a while.</p><button class="vall">Record here anyway</button></div></div>`;
+  tapAll('.vall',()=>{hereAnyway=true;voicesScreen()});
+}
+function endTake(t){clearTimeout(t.timer);t.stream?.getTracks().forEach(x=>x.stop());recording=false;session('playback');if(take===t)take=null}
+function cancelRec(){if(!take)return;const t=take;t.dropped=true;if(t.mr&&t.mr.state!=='inactive')t.mr.stop();endTake(t)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&take){cancelRec();if($('.vx'))voicesScreen()}});
+const VOICES=()=>[
+  {name:'Numbers',cols:4,wide:5,items:NUMCLIPS.map((k,i)=>({k,face:i+1,label:'Number '+(i+1),say:NUM[i+1]}))},
+  {name:'Letters',cols:6,wide:7,items:ABC.map(l=>({k:letterClip(l),face:l,label:'Letter '+l,say:l}))},
+  {name:'Colors',cols:4,wide:4,items:Object.keys(COLORS).concat('light blue','light yellow').map(c=>({k:colorClip(c),face:blob(COLORS[c]||(c==='light blue'?'#8fc3ff':'#fff3a6')),label:c[0].toUpperCase()+c.slice(1),say:c}))},
+  {name:'Animals',cols:4,wide:4,items:ANIMALS.map(x=>({k:x.k,face:ANI[x.k],label:x.k[0].toUpperCase()+x.k.slice(1)+' sound',say:x.says}))}
+];
+function voicesScreen(note){
+  if(!installed()&&!hereAnyway){installSteps();return}
+  const tabs=VOICES(),tab=tabs[vTab],it=tab.items[vSel],own=!!custom[it.k],busyRec=!!take;
+  const hint=note||'Tap Record, and tap Allow if asked for the microphone. Recordings stay on this device only.';
+  const builtIn=it.k==='color-brown'?'device voice':'original';
+  main.innerHTML=`<div class="vx"><div class="vtabs">${tabs.map((t,i)=>`<button class="vtab${i===vTab?' sel':''}" data-i="${i}">${t.name}</button>`).join('')}</div>
+  <div class="vgrid" style="--cols:${tab.cols};--wide:${tab.wide}">${tab.items.map((x,i)=>`<button class="vc${i===vSel?' sel':''}${custom[x.k]?' own':''}" data-i="${i}" aria-label="${x.label}">${x.face}</button>`).join('')}</div>
+  <div class="vpanel"><b>${it.label}: ${busyRec?'listening\u2026':own?'your recording':builtIn}</b>
+  <div class="vbtns"><button class="rec">${busyRec?'Stop':'Record'}</button><button class="play"${busyRec?' disabled':''}>Play</button><button class="undo"${busyRec||!own?' disabled':''}>Use ${builtIn}</button></div>
+  <p class="vnote" role="status">${busyRec?'Say it once, then tap Stop.':hint}</p>
+  ${Object.keys(custom).length&&!busyRec?'<button class="vall">Remove all recordings</button>':''}</div></div>`;
+  tapAll('.vtab',b=>{cancelRec();vTab=+b.dataset.i;vSel=0;voicesScreen()});
+  tapAll('.vc',b=>{cancelRec();vSel=+b.dataset.i;voicesScreen();playVoice(tab.items[vSel])});
+  tapAll('.rec',()=>take?stopRec():startRec(it));
+  tapAll('.play',()=>playVoice(it));
+  tapAll('.undo',async()=>{try{await dropClips([it.k]);voicesScreen();playVoice(it)}catch(e){voicesScreen('That did not work. Please try again.')}});
+  let sure=false;
+  tapAll('.vall',async b=>{if(!sure){sure=true;b.textContent='Tap again to remove them all';return}try{await dropClips(Object.keys(custom));voicesScreen('All sounds are back to the originals.')}catch(e){voicesScreen('That did not work. Please try again.')}});
+}
+let playId=0;
+function playVoice(it){
+  stopAnimal();hush();const id=++playId,a=ac();
+  loadReal(it.k).then(()=>{
+    if(id!==playId||take||!$('.vx'))return;
+    if(!a||!bufs[it.k]){talk(it.say);return}
+    const src=a.createBufferSource();src.buffer=bufs[it.k];src.connect(a.destination);src.start();numSrc.push(src);
+  });
+}
+async function startRec(it){
+  if(take)return;
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!window.indexedDB){voicesScreen('This browser can\u2019t record. Try Safari or Chrome.');return}
+  stopAnimal();hush();playId++;
+  const t=take={};recording=true;unlockEl&&unlockEl.pause();session('play-and-record');voicesScreen();
+  try{
+    t.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(t.dropped){endTake(t);return}
+    const chunks=[];t.mr=new MediaRecorder(t.stream);
+    t.mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    t.mr.onstop=async()=>{
+      if(t.dropped)return;const type=t.mr.mimeType;endTake(t);
+      try{
+        const a=ac(),ab=await new Blob(chunks,{type}).arrayBuffer();
+        const wav=tidy(await new Promise((ok,no)=>a.decodeAudioData(ab,ok,no)));
+        if(!wav){if($('.vx'))voicesScreen('I didn\u2019t hear anything. Try again, a bit closer.');return}
+        await saveClip(it.k,wav);if($('.vx')){voicesScreen();playVoice(it)}
+      }catch(e){if($('.vx'))voicesScreen('That recording could not be saved. Please try again.')}
+    };
+    t.mr.start();t.timer=setTimeout(stopRec,it.k.length>2&&REAL.includes(it.k)?5000:3000);
+  }catch(e){const gone=t.dropped;endTake(t);if(!gone&&$('.vx'))voicesScreen('The microphone is blocked. Allow it in your browser settings, then try again.')}
+}
+function stopRec(){const t=take;if(!t)return;if(t.mr&&t.mr.state!=='inactive')t.mr.stop();else if(!t.mr){cancelRec();voicesScreen()}}
 function show(id){
-  busy=false;clearTimeout(nextT);timers.forEach(clearTimeout);timers=[];replay=null;stopAnimal();hush()
+  busy=false;cancelRec();clearTimeout(nextT);timers.forEach(clearTimeout);timers=[];replay=null;stopAnimal();hush()
   const home=id==='home',little=id==='little'||LITTLE.some(g=>g.id===id);
-  $('#home').hidden=home;$('#little').hidden=!home;$('#stars').hidden=little;
-  $('#say').hidden=home||id==='mix'||id==='zoo'||little&&id!=='three';
+  $('#home').hidden=home;$('#little').hidden=!home;$('#grown').hidden=!home;$('#stars').hidden=little||id==='voices';
+  $('#say').hidden=home||id==='voices'||id==='mix'||id==='zoo'||little&&id!=='three';
   backTo=little&&id!=='little'?'little':'home';
-  ({little:littleScreen,bubbles:bubbleGame,peek:peekGame,three:threeGame,abc:abcGame,home:homeScreen,count:countGame,shapes:shapeGame,colors:colorGame,mix:mixGame,zoo:zooGame,sounds:soundGame})[id]();
+  ({voices:()=>voicesScreen(),little:littleScreen,bubbles:bubbleGame,peek:peekGame,three:threeGame,abc:abcGame,home:homeScreen,count:countGame,shapes:shapeGame,colors:colorGame,mix:mixGame,zoo:zooGame,sounds:soundGame})[id]();
 }
 function homeScreen(){
   main.innerHTML=`${mascot}<h1>Let's play!</h1><p class="sub">Tap a game</p><div class="menu">${GAMES.map(g=>`<button class="tile" data-g="${g.id}" style="background:${g.bg}">${g.art}<span>${g.label}</span></button>`).join('')}</div>`;
@@ -696,6 +826,15 @@ function mixGame(){
 
 tap($('#home'),()=>show(backTo));
 tap($('#little'),()=>show('little'));
+// grown-ups only: a quick tap does nothing, holding for a moment opens the recording screen
+let holdT=0;
+const unhold=()=>{clearTimeout(holdT);$('#grown').classList.remove('holding')};
+document.addEventListener('pointerup',unhold);document.addEventListener('pointercancel',unhold);
+tap($('#grown'),e=>{
+  if(e.type==='click'){show('voices');return}
+  unhold();const g=$('#grown');void g.offsetWidth;g.classList.add('holding');
+  holdT=setTimeout(()=>{unhold();if(!g.hidden)show('voices')},1500);
+});
 tap($('#say'),()=>replay?replay():say(lastPrompt));
 function start(d){if(!(d&&typeof d.stars==='number'))d=load();if(d&&typeof d.stars==='number'){state.stars=d.stars;state.countLvl=d.countLvl||0;state.animalLvl=d.animalLvl||0}$('#starN').textContent=state.stars;show('home')}
 window.claude?.hot?.snapshot?.(()=>state);
