@@ -263,11 +263,34 @@ function sayNum(n,done){
 // iPhones only allow the voice after a finished tap, and the games act on finger-down, so wake it on the first finger-up.
 document.addEventListener('pointerup',()=>{try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}},{once:true,capture:true});
 
+// Color names use the recordings in sounds/color-*.m4a. Colors with no recording (brown) use the device voice.
+const COLORCLIPS=['red','blue','yellow','green','purple','orange','white','light-blue','light-yellow','pink'].map(c=>'color-'+c);
+const colorClip=c=>'color-'+c.replace(' ','-'),preloadColors=()=>COLORCLIPS.forEach(loadReal);
+// Says words and recorded colors one after another. '#red' means the color red.
+function sayParts(parts,done){
+  if(!speakOn){done&&done();return}
+  hush();const id=sayId;
+  const next=i=>{
+    if(id!==sayId)return;const p=parts[i];
+    if(p===undefined){done&&done();return}
+    const then=()=>next(i+1);
+    if(p[0]!=='#'){talk(p,then);return}
+    const name=p.slice(1),k=colorClip(name);
+    const play=()=>{
+      if(id!==sayId)return;const a=ac();
+      if(!a||!bufs[k]){talk(name,then);return}
+      const src=a.createBufferSource();src.buffer=bufs[k];src.connect(a.destination);src.start();numSrc.push(src);setTimeout(then,src.buffer.duration*1000+80);
+    };
+    if(bufs[k])play();else loadReal(k).then(play);
+  };
+  next(0);
+}
+
 /* ---------- reward ---------- */
 const praise=['Great job!','Yay!','You did it!','Super!','Wow, well done!','Hooray!'];
-function reward(extra,num){
+function reward(extra,num,parts){
   state.stars++;save();$('#starN').textContent=state.stars;const s=$('#stars');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');
-  chime();const p=praise[Math.floor(Math.random()*praise.length)];if(num){hush();sayNum(num,()=>say(p))}else say((extra?extra+' ':'')+p);
+  chime();const p=praise[Math.floor(Math.random()*praise.length)];if(parts)sayParts([...parts,p]);else if(num){hush();sayNum(num,()=>say(p))}else say((extra?extra+' ':'')+p);
   const bu=document.createElement('div');bu.id='burst';bu.innerHTML=`<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffcf3f" stroke="#e0a400" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16.5" cy="19" r="1.4" fill="#1f2433"/><circle cx="23.5" cy="19" r="1.4" fill="#1f2433"/><path d="M17 23q3 3 6 0" stroke="#1f2433" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`;document.querySelector('#burst')?.remove();document.body.appendChild(bu);setTimeout(()=>bu.remove(),1400);
   confetti(40);
 }
@@ -382,7 +405,7 @@ function stopAnimal(){if(curOut&&actx){const g=curOut;try{g.gain.setTargetAtTime
 const REAL=['cat','sheep','horse','cow','lion','monkey','duck','dog','owl','pig','frog'];
 const bufs={},loading={};
 function loadReal(k){
-  if(bufs[k]||loading[k]||!REAL.includes(k)&&!NUMCLIPS.includes(k)&&!/^abc-[a-z]$/.test(k))return loading[k]||Promise.resolve();
+  if(bufs[k]||loading[k]||!REAL.includes(k)&&!NUMCLIPS.includes(k)&&!/^abc-[a-z]$/.test(k)&&!COLORCLIPS.includes(k))return loading[k]||Promise.resolve();
   const a=ac();if(!a)return Promise.resolve();
   return loading[k]=fetch('sounds/'+k+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>a.decodeAudioData(ab,ok,no))).then(b=>{bufs[k]=b}).catch(()=>{loading[k]=null});
 }
@@ -481,11 +504,11 @@ function bubbleGame(){
     const c=pick(keys.filter(k=>!all.some(o=>o!==b&&o.dataset.c===k)));
     b.dataset.c=c;b.setAttribute('aria-label',c+' bubble');b.classList.remove('gone');b.innerHTML=`<i style="--c:${COLORS[c]}"></i>`;
   };
-  all.forEach(fill);
+  all.forEach(fill);preloadColors();
   say('Pop the bubbles!');
   tapAll('.bub',b=>{
     if(b.classList.contains('gone'))return false;
-    b.classList.add('gone');popSound();say(b.dataset.c+'!');after(500,()=>fill(b));
+    b.classList.add('gone');popSound();sayParts(['#'+b.dataset.c]);after(500,()=>fill(b));
   });
 }
 
@@ -626,13 +649,13 @@ let lastColor='';
 function colorGame(){
   const keys=Object.keys(COLORS);let t;do t=pick(keys);while(t===lastColor);lastColor=t;
   const list=shuffle([t,...shuffle(keys.filter(k=>k!==t)).slice(0,2)]);
-  const q=`Find ${t}!`;
+  const ask=()=>sayParts(['Find','#'+t]);preloadColors();replay=ask;
   main.innerHTML=`<div class="prompt">Find <span class="chip" style="background:${COLORS[t]}"></span> ${t}!</div><div class="stage" style="background:none;box-shadow:none;padding:0"><div class="answers big fill">${list.map(k=>`<button class="ans" data-k="${k}" aria-label="${k}">${blob(COLORS[k])}</button>`).join('')}</div></div>`;
-  say(q,true);main.dataset.miss=0;
+  ask();main.dataset.miss=0;
   tapAll('.ans',b=>{
     if(busy)return false;const k=b.dataset.k;
-    if(k===t){busy=true;b.classList.add('yes');reward(`That's ${t}!`);later('colors',2000)}
-    else{miss(b,`.ans[data-k="${t}"]`);say(`That's ${k}. Find ${t}!`)}
+    if(k===t){busy=true;b.classList.add('yes');reward('',0,['#'+t]);later('colors',2400)}
+    else{miss(b,`.ans[data-k="${t}"]`);sayParts(["That's",'#'+k,'Find','#'+t])}
   });
 }
 
@@ -655,19 +678,19 @@ function mixGame(){
   let picks=[];
   const fill=$('#fill'),d1=$('#drop1'),d2=$('#drop2'),lab=$('#mixLabel');
   const reset=()=>{picks=[];fill.classList.remove('blend');$('#swirlG').classList.remove('spin');fill.setAttribute('fill','#f1e8d2');[d1,d2].forEach(d=>d.setAttribute('r',0));lab.textContent='';main.querySelectorAll('.pot').forEach(p=>p.classList.remove('used'))};
-  say('Pick two paints to mix!');
+  preloadColors();say('Pick two paints to mix!');
   tapAll('.pot',b=>{
     if(busy)return false;if(picks.length===2)reset();
     const k=b.dataset.k;picks.push(k);b.classList.add('used');tick(picks.length);
     const d=picks.length===1?d1:d2;d.setAttribute('fill',PAINT[k]);d.setAttribute('r',52);
-    if(picks.length===1){lab.textContent=k;say(k);return}
+    if(picks.length===1){lab.textContent=k;sayParts(['#'+k]);return}
     busy=true;const [a,c]=picks;const key=[a,c].sort().join('+');
     let name,col;if(a===c){name=a;col=PAINT[a]}else[name,col]=MIX[key];
     const g=$('#swirlG');g.classList.remove('spin');void g.getBoundingClientRect();g.classList.add('spin');
-    lab.textContent=`${a} + ${c}`;say(`${a} and ${c}...`);
+    lab.textContent=`${a} + ${c}`;sayParts(['#'+c]);
     after(1100,()=>{fill.classList.add('blend');fill.setAttribute('fill',col);[d1,d2].forEach(x=>x.setAttribute('r',0));lab.textContent=`= ${name}!`;
       state.stars++;save();$('#starN').textContent=state.stars;chime();
-      say(a===c?`${a} and ${a} stays ${a}!`:`${a} and ${c} make ${name}!`);busy=false});
+      sayParts(['#'+name]);busy=false});
   });
 }
 
